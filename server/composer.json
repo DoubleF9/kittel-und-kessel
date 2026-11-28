@@ -1,0 +1,21 @@
+{
+    "name": "kittel-und-kessel/backend",
+    "description": "Backend für Workshop-Anmeldungen, Kontaktformular und Stripe-Zahlungen",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "stripe/stripe-php": "^16.0",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "autoload": {
+        "psr-4": { "KK\\": "src/" }
+    },
+    "config": {
+        "platform": { "php": "8.1.0" },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,2 @@
+# Backend-Code, Konfiguration und Abhängigkeiten sind nie direkt über das Web erreichbar.
+Require all denied

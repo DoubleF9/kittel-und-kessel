@@ -29,14 +29,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----- Contact form -----
-  // Messages are sent through FormSubmit (formsubmit.co), which forwards them to TO.
-  // The very first submission triggers a one-time activation e-mail to TO; until
-  // that link is clicked (or if the service is unreachable) the form falls back to
-  // opening the visitor's e-mail program with the message prefilled.
+  // On the real server (Hetzner, local Docker) messages go to the own backend (/api/contact),
+  // which e-mails them to TO. On GitHub Pages (no backend) they go through FormSubmit
+  // (formsubmit.co); its first submission triggers a one-time activation e-mail to TO.
+  // If sending fails, the form falls back to opening the visitor's e-mail program.
   const form = document.querySelector('.form');
   if (form) {
     const TO = 'kontakt@kittelundkessel.de';
-    const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
+    const USE_API = !(location.protocol === 'file:' || /\.github\.io$/.test(location.hostname));
+    const ENDPOINT = USE_API ? '/api/contact' : `https://formsubmit.co/ajax/${TO}`;
+    const LANG = document.documentElement.lang === 'ro' ? 'ro' : 'de';
     const setError = (name, msg) => { form.querySelector(`[data-error="${name}"]`).textContent = msg; };
     const button = form.querySelector('button[type="submit"]');
     // Texts in the page language (<html lang="de"> or <html lang="ro">).
@@ -59,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         consent: 'Te rog să îți dai acordul pentru prelucrarea datelor.',
         sending: 'Se trimite …',
       },
-    }[document.documentElement.lang === 'ro' ? 'ro' : 'de'];
+    }[LANG];
 
     const showSuccess = () => {
       const done = document.createElement('p');
@@ -95,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
+          body: JSON.stringify(USE_API ? { name, email, message, lang: LANG } : {
             name,
             email,
             message,
@@ -106,7 +108,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
+        const sent = USE_API ? res.ok && data.ok === true : res.ok && String(data.success) === 'true';
+        if (!sent) throw new Error(data.error || data.message || res.status);
       } catch (err) {
         // Not activated yet / service down: hand the message to the e-mail program instead.
         openMailProgram(name, email, message);

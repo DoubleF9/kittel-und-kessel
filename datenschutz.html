@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ro" href="ro/datenschutz.html">
   <link rel="stylesheet" href="css/styles.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
@@ -53,33 +53,45 @@ Maxstraße 24
 E-Mail: <a href="mailto:kontakt@kittelundkessel.de">kontakt@kittelundkessel.de</a></p>
 
           <h2>2. Bereitstellung und Sicherheit der Website</h2>
-          <!-- TODO: Platzhalter in [eckigen Klammern] durch die Angaben des Hosting-Anbieters ersetzen. -->
-          <p>Diese Website wird bei [Name des Hosting-Anbieters], [Anschrift], gehostet.</p>
+          <p>Diese Website wird bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, gehostet. Die Server stehen in Deutschland.</p>
           <p>Beim Aufrufen der Website werden technisch erforderliche Verbindungsdaten verarbeitet, insbesondere deine IP-Adresse, die angeforderten Inhalte und technische Angaben zur Anfrage. Dies dient dazu, die Website auszuliefern, ihre Funktionsfähigkeit sicherzustellen und Störungen oder Angriffe zu erkennen.</p>
           <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb dieser Website.</p>
+          <!-- TODO: Speicherdauer der Server-Logs bei Hetzner prüfen (konsoleH → Statistiken/Logs) und eintragen. -->
           <p>Der Hosting-Anbieter verarbeitet diese Daten in meinem Auftrag (Art. 28 DSGVO). Die Server-Protokolldaten werden nach [Speicherdauer, z. B. 7 Tagen] gelöscht.</p>
+          <p>Zum Schutz der Formulare vor Missbrauch wird beim Absenden ein verschlüsselter Prüfwert (Hash) aus deiner IP-Adresse gespeichert, um zu viele Anfragen in kurzer Zeit zu begrenzen. Die IP-Adresse selbst wird dabei nicht gespeichert; der Prüfwert wird nach spätestens zwei Tagen gelöscht.</p>
           <p>Schriftarten und alle weiteren Inhalte dieser Website werden direkt vom eigenen Server ausgeliefert. Es werden keine Inhalte von Drittanbietern geladen.</p>
 
           <h2>3. Kontaktaufnahme und Kontaktformular</h2>
           <p>Wenn du mich über das Kontaktformular, per E-Mail oder telefonisch kontaktierst, verarbeite ich die von dir übermittelten Angaben. Dazu gehören insbesondere dein Name, deine Kontaktdaten, der Inhalt deiner Nachricht und gegebenenfalls Informationen zu deinem gewünschten Workshop.</p>
           <p>Ich verwende diese Angaben, um deine Anfrage zu beantworten und eine gewünschte Anmeldung vorzubereiten oder abzuwickeln.</p>
           <p>Bei Anfragen zu einer Buchung oder einem bestehenden Vertrag erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 Buchst. b DSGVO. Bei sonstigen Anfragen ist Art. 6 Abs. 1 Buchst. f DSGVO die Rechtsgrundlage. Das berechtigte Interesse besteht in der Bearbeitung deiner Kontaktaufnahme.</p>
-          <!-- TODO: Anschrift des Formulardienstes ergänzen bzw. bei Anbieterwechsel anpassen. -->
-          <p>Beim Absenden des Kontaktformulars werden deine Angaben (Name, E-Mail-Adresse, Nachricht) über den Formulardienst FormSubmit (formsubmit.co) per E-Mail an mein Postfach weitergeleitet. Ist der Dienst nicht erreichbar, öffnet sich stattdessen dein E-Mail-Programm mit deiner vorausgefüllten Nachricht.</p>
+          <p>Beim Absenden des Kontaktformulars werden deine Angaben (Name, E-Mail-Adresse, Nachricht) von meinem Webserver per E-Mail an mein Postfach gesendet. Sie werden dabei nicht in einer Datenbank gespeichert. Ist das Absenden nicht möglich, öffnet sich stattdessen dein E-Mail-Programm mit deiner vorausgefüllten Nachricht.</p>
           <p>Für den Empfang, Versand und die Speicherung von E-Mails nutze ich IONOS SE, Elgendorfer Straße 57, 56410 Montabaur. IONOS verarbeitet die hierfür erforderlichen Nachrichten-, Kontakt- und Verbindungsdaten im Rahmen der Bereitstellung des E-Mail-Dienstes.</p>
           <p>Die Bereitstellung deiner Angaben ist freiwillig. Ohne eine geeignete Kontaktmöglichkeit und die für dein Anliegen erforderlichen Informationen kann ich deine Anfrage gegebenenfalls nicht beantworten.</p>
           <p>Das Kontaktformular dient organisatorischen Fragen zu meinen Angeboten. Bitte sende darüber keine Diagnosen, Befunde oder ausführlichen Gesundheitsinformationen.</p>
 
-          <h2>4. Cookies und Analysefunktionen</h2>
+          <!-- TODO (rechtlich prüfen lassen): Abschnitte 4 und 5 zur Workshop-Anmeldung und zu Stripe. -->
+          <h2>4. Anmeldung zu Workshops</h2>
+          <p>Wenn du dich über die Website zu einem Workshop anmeldest, verarbeite ich deinen Namen, deine E-Mail-Adresse, optional deine Telefonnummer und deine Nachricht sowie den gewählten Termin. Diese Angaben werden in einer Datenbank auf dem Server meines Hosting-Anbieters (siehe Abschnitt 2) gespeichert.</p>
+          <p>Ich verwende sie, um deinen Platz zu reservieren, dir die Anmeldung zu bestätigen, dich zu informieren, ob der Workshop stattfindet, und den Workshop mit dir durchzuführen. Dazu erhältst du E-Mails an die angegebene Adresse. Die Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO (Vertrag bzw. vorvertragliche Maßnahmen).</p>
+          <p>Bitte sende über das Anmeldeformular keine Diagnosen, Befunde oder ausführlichen Gesundheitsinformationen.</p>
+
+          <h2>5. Online-Zahlung über Stripe</h2>
+          <p>Für die Bezahlung der Workshops nutze ich den Zahlungsdienst Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland („Stripe“). Nach dem Absenden der Anmeldung wirst du auf eine Zahlungsseite von Stripe weitergeleitet. Dabei übermittle ich Stripe deine E-Mail-Adresse, den Workshop, den Termin und den Betrag. Deine Zahlungsdaten (z. B. Kartendaten) gibst du direkt bei Stripe ein; sie werden mir nicht übermittelt.</p>
+          <p>Von Stripe erhalte ich die Information, ob die Zahlung erfolgreich war, sowie eine Zahlungskennung, die ich für Erstattungen und die Buchhaltung speichere. Die Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO sowie für steuer- und handelsrechtliche Aufbewahrung Art. 6 Abs. 1 Buchst. c DSGVO.</p>
+          <p>Stripe verarbeitet Daten auch in eigener Verantwortung, etwa zur Betrugsprävention und zur Erfüllung gesetzlicher Pflichten, und kann Daten dabei auch in Länder außerhalb der EU übermitteln (z. B. in die USA, auf Grundlage von Standardvertragsklauseln bzw. des EU-US Data Privacy Framework). Auf der Zahlungsseite von Stripe können Cookies von Stripe eingesetzt werden. Weitere Informationen: <a href="https://stripe.com/de/privacy" rel="noopener">stripe.com/de/privacy</a>.</p>
+
+          <h2>6. Cookies und Analysefunktionen</h2>
           <p>Diese Website verwendet keine Cookies und speichert keine Informationen auf deinem Endgerät.</p>
           <p>Es werden keine Analyse- oder Marketingdienste, Tracking-Tools oder Werbepixel eingesetzt.</p>
 
-          <h2>5. Speicherdauer</h2>
+          <h2>7. Speicherdauer</h2>
           <p>Angaben aus Kontaktanfragen werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und die Daten nicht mehr benötigt werden.</p>
+          <p>Angaben aus Workshop-Anmeldungen (Name, E-Mail-Adresse, Telefonnummer, Nachricht) werden 90 Tage nach dem Workshop automatisch gelöscht. Zahlungsbetrag und Zahlungskennung bleiben für die gesetzlichen Aufbewahrungsfristen erhalten.</p>
           <p>Eine längere Speicherung erfolgt, soweit gesetzliche Aufbewahrungspflichten bestehen oder bestimmte Angaben zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich sind. Bei gesetzlichen Aufbewahrungspflichten ist Art. 6 Abs. 1 Buchst. c DSGVO die Rechtsgrundlage.</p>
           <p>Die Speicherdauer der Server-Protokolldaten findest du in Abschnitt 2.</p>
 
-          <h2>6. Deine Rechte</h2>
+          <h2>8. Deine Rechte</h2>
           <p>Unter den gesetzlichen Voraussetzungen hast du das Recht auf Auskunft über deine personenbezogenen Daten, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit.</p>
           <p>Soweit eine Verarbeitung auf deiner Einwilligung beruht, kannst du diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der vorherigen Verarbeitung bleibt davon unberührt.</p>
 

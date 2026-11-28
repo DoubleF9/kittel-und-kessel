@@ -2,3 +2,9 @@
 _onepage-mirror/
 .DS_Store
 Thumbs.db
+
+# Backend: secrets and installed dependencies
+server/config.php
+server/vendor/
+.env
+dist/

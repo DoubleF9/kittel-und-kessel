@@ -1,0 +1,7 @@
+# Saubere URLs: /api/courses → courses.php usw. (Vertrag aus docs/inscriere-arhitectura.md)
+Options -Indexes
+RewriteEngine On
+RewriteRule ^courses/?$ courses.php [L,QSA]
+RewriteRule ^registrations/?$ registrations.php [L,QSA]
+RewriteRule ^contact/?$ contact.php [L,QSA]
+RewriteRule ^stripe-webhook/?$ stripe-webhook.php [L,QSA]

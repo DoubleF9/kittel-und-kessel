@@ -1,0 +1,45 @@
+# Lokale Entwicklungsumgebung (nur für den Rechner, nicht für Hetzner).
+#   docker compose up -d          → Website: http://localhost:8080   Admin: http://localhost:8080/admin/
+#                                   E-Mails (Mailpit): http://localhost:8025
+#   docker compose --profile stripe up -d   → zusätzlich Stripe-CLI, leitet Test-Webhooks weiter
+#                                   (braucht STRIPE_SECRET_KEY=sk_test_… in einer Datei .env)
+services:
+  web:
+    build: docker/php
+    ports: ["8080:80"]
+    volumes: [".:/var/www/html"]
+    environment:
+      KK_DOCKER: "1"
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    depends_on: [db, mail]
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: kittel
+      MARIADB_USER: kittel
+      MARIADB_PASSWORD: kittel
+      MARIADB_ROOT_PASSWORD: root
+      TZ: Europe/Berlin
+    ports: ["3307:3306"]
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./server/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./server/sql/seed-dev.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./server/sql/dev-test-db.sql:/docker-entrypoint-initdb.d/03-test-db.sql:ro
+
+  mail:
+    image: axllent/mailpit:v1.21
+    ports: ["8025:8025"]
+
+  stripe:
+    image: stripe/stripe-cli:latest
+    profiles: ["stripe"]
+    command: listen --forward-to http://web/api/stripe-webhook --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired
+    environment:
+      STRIPE_API_KEY: ${STRIPE_SECRET_KEY:-}
+    depends_on: [web]
+
+volumes:
+  db-data:

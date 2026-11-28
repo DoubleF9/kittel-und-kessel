@@ -3,8 +3,10 @@
 // Alles, was Daten lädt oder eine Anmeldung abschickt, läuft über `BookingApi`.
 //   mode 'static' (heute): Termine aus js/courses-data.js, Anmeldung geht per FormSubmit
 //                          als E-Mail an die Inhaberin, die sie von Hand bestätigt.
-//   mode 'api'   (später): eigenes Backend unter /api – zählt Plätze verbindlich und leitet
-//                          zur Zahlung (Stripe Checkout) weiter, wenn es eine checkoutUrl liefert.
+//   mode 'api':            eigenes Backend unter /api (Ordner api/ + server/) – zählt Plätze verbindlich
+//                          und leitet zur Zahlung (Stripe Checkout) weiter, wenn es eine checkoutUrl liefert.
+// Der Modus wird automatisch gewählt: GitHub Pages und lokal geöffnete Dateien → 'static',
+// jeder andere Server (Hetzner, lokales Docker) → 'api'.
 // Plan und API-Vertrag: docs/inscriere-arhitectura.md
 (() => {
   const LANG = document.documentElement.lang === 'ro' ? 'ro' : 'de';
@@ -37,6 +39,9 @@
       errEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
       errConsent: 'Bitte stimme der Verarbeitung deiner Angaben zu.',
       errFull: 'Dieser Termin ist inzwischen leider ausgebucht.',
+      errDuplicate: 'Mit dieser E-Mail-Adresse bist du für diesen Termin bereits angemeldet.',
+      errClosed: 'Für diesen Termin ist keine Anmeldung mehr möglich.',
+      errTooMany: 'Zu viele Versuche. Bitte versuch es später noch einmal.',
       errGeneric: 'Die Anmeldung konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib mir eine E-Mail.',
       sending: 'Wird gesendet …',
       submit: 'Anmeldung absenden',
@@ -72,6 +77,9 @@
       errEmail: 'Te rog să introduci o adresă de e-mail validă.',
       errConsent: 'Te rog să îți dai acordul pentru prelucrarea datelor.',
       errFull: 'Din păcate, între timp toate locurile pentru această dată au fost ocupate.',
+      errDuplicate: 'Cu această adresă de e-mail ești deja înscris(ă) la această dată.',
+      errClosed: 'Pentru această dată nu mai este posibilă înscrierea.',
+      errTooMany: 'Prea multe încercări. Te rog să încerci mai târziu.',
       errGeneric: 'Înscrierea nu a putut fi trimisă. Te rog să încerci din nou sau să-mi scrii un e-mail.',
       sending: 'Se trimite …',
       submit: 'Trimite înscrierea',
@@ -91,7 +99,7 @@
   // Datenzugriff – die einzige Stelle, die beim Umstieg auf das Backend ändert.
   // ---------------------------------------------------------------------------
   const BookingApi = {
-    mode: 'static', // 'static' | 'api'
+    mode: (location.protocol === 'file:' || /\.github\.io$/.test(location.hostname)) ? 'static' : 'api',
     baseUrl: '/api',
 
     /** @returns {Promise<Course[]>} – Felder wie in js/courses-data.js */
@@ -119,7 +127,11 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.status === 409) throw Object.assign(new Error('full'), { code: 'full' });
-        if (!res.ok) throw Object.assign(new Error(data.message || res.status), { code: 'send' });
+        if (res.status === 429) throw Object.assign(new Error('too_many'), { code: 'tooMany' });
+        if (!res.ok) {
+          const code = { duplicate: 'duplicate', closed: 'closed' }[data.error] || 'send';
+          throw Object.assign(new Error(data.error || res.status), { code });
+        }
         return data;
       }
 
@@ -312,7 +324,7 @@
       try {
         const res = await BookingApi.register(current, person);
         showResult(res.status);
-        if (res.checkoutUrl) window.location.href = res.checkoutUrl; // später: Stripe Checkout
+        if (res.checkoutUrl) window.location.href = res.checkoutUrl; // Stripe Checkout
       } catch (err) {
         if (err.code === 'send' && BookingApi.mode === 'static') {
           // FormSubmit noch nicht aktiviert / nicht erreichbar → E-Mail-Programm öffnen.
@@ -322,7 +334,9 @@
           showResult('requested');
           return;
         }
-        formError.textContent = err.code === 'full' ? T.errFull : T.errGeneric;
+        formError.textContent = {
+          full: T.errFull, duplicate: T.errDuplicate, closed: T.errClosed, tooMany: T.errTooMany,
+        }[err.code] || T.errGeneric;
         button.disabled = false;
         button.textContent = T.submit;
       }
