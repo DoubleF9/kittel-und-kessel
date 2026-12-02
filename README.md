@@ -33,7 +33,8 @@ static data and FormSubmit as before; on any other host it talks to `/api/…`.
 
 Docs (Romanian):
 - [`docs/inscriere-arhitectura.md`](docs/inscriere-arhitectura.md) – architecture, API contract, business rules, local development
-- [`docs/hetzner-lansare.md`](docs/hetzner-lansare.md) – step-by-step go-live on Hetzner + Stripe
+- [`docs/hetzner-lansare.md`](docs/hetzner-lansare.md) – for the host: local run, step-by-step go-live on Hetzner + Stripe, troubleshooting
+- [`docs/ghid-oana.md`](docs/ghid-oana.md) – for Oana: what the site does automatically, the admin page, Stripe, launch checklist
 
 Local development needs only Docker Desktop:
 ```powershell
