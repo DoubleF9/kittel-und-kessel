@@ -22,7 +22,9 @@ final class StripeGateway implements Gateway
         if ($this->secretKey === '') {
             throw new \RuntimeException('payments.stripe_secret fehlt in server/config.php');
         }
-        return $this->client ??= new StripeClient(['api_key' => $this->secretKey, 'max_network_retries' => 2]);
+        // Wiederholungen bei Netzwerkfehlern sind in stripe-php global (nicht im Client-Array) einzustellen.
+        \Stripe\Stripe::setMaxNetworkRetries(2);
+        return $this->client ??= new StripeClient(['api_key' => $this->secretKey]);
     }
 
     public function createCheckout(array $course, array $reg, int $expiresAt): array
